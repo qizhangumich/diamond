@@ -1,0 +1,25 @@
+# dependencies / build output
+node_modules/
+.next/
+out/
+*.tsbuildinfo
+next-env.d.ts
+
+# environment & secrets — never commit
+.env
+.env.*
+!.env.example
+
+# CONFIDENTIAL: supplier price sources, pricing settings, private seeds
+private/
+*.xlsx
+*.xls
+*.csv
+/1131013360.jpg
+/696086293.jpg
+/GCC_Lab_Grown_Diamond_Website_Development_Instruction.md
+
+# local tooling
+.claude/settings.local.json
+.DS_Store
+Thumbs.db

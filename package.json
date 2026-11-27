@@ -1,0 +1,34 @@
+{
+  "name": "gcc-lab-grown-diamonds",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Bilingual (English/Arabic) lab-grown diamond website for the GCC market. Static Next.js export for GitHub Pages with a Supabase backend.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "node scripts/preview.mjs",
+    "data": "tsx scripts/build-data.ts",
+    "data:pull": "tsx scripts/pull-live-data.ts",
+    "seed:sql": "tsx scripts/generate-seed-sql.ts",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.119.2",
+    "next": "^16.4.6",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "read-excel-file": "^9.3.20",
+    "write-excel-file": "^4.1.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^22",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19",
+    "tailwindcss": "^4.3.5",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9",
+    "vitest": "^5.1.2"
+  }
+}
