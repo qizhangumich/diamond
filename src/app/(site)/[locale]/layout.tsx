@@ -5,6 +5,7 @@ import { fontVars } from '../../fonts'
 import { Header } from '@/components/Header'
 import { Footer } from '@/components/Footer'
 import { WhatsAppFloat } from '@/components/WhatsAppFloat'
+import { CurrencyProvider } from '@/components/CurrencyProvider'
 import { dirOf, getDictionary, isLocale } from '@/i18n'
 import { LOCALES } from '@/lib/types'
 import { site } from '@/config/site'
@@ -47,10 +48,12 @@ export default async function LocaleLayout({ children, params }: { children: Rea
         <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:bg-white focus:p-3">
           {locale === 'ar' ? 'انتقل إلى المحتوى' : 'Skip to content'}
         </a>
-        <Header locale={locale} />
-        <main id="main">{children}</main>
-        <Footer locale={locale} />
-        <WhatsAppFloat locale={locale} />
+        <CurrencyProvider>
+          <Header locale={locale} />
+          <main id="main">{children}</main>
+          <Footer locale={locale} />
+          <WhatsAppFloat locale={locale} />
+        </CurrencyProvider>
       </body>
     </html>
   )

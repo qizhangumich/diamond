@@ -3,24 +3,14 @@ import { getDictionary, localePath } from '@/i18n'
 import type { Diamond, Locale } from '@/lib/types'
 import { formatCarat, labDisplay } from '@/lib/diamond-utils'
 import { diamondWaText, waLink } from '@/lib/whatsapp'
-import { formatAmount } from '@/lib/pricing'
 import { DiamondArt } from './DiamondArt'
 import { WhatsAppIcon } from './Icons'
+import { PriceTag } from './PriceTag'
+
+export { PriceTag }
 
 export function diamondHref(locale: Locale, d: Diamond, prebuilt = true) {
   return prebuilt ? localePath(locale, `diamonds/${d.slug}`) : `${localePath(locale, 'diamonds/view')}?c=${encodeURIComponent(d.certificateNumber)}`
-}
-
-export function PriceTag({ d, locale }: { d: Diamond; locale: Locale }) {
-  const t = getDictionary(locale)
-  if (!d.price) return <span className="font-serif text-lg text-champagne-dark">{t.common.requestQuote}</span>
-  const unit = d.price.unit === 'per_piece' ? t.common.perPiece : t.common.perCarat
-  return (
-    <span className="font-serif text-lg" dir="ltr">
-      {d.price.currency === 'CNY' ? 'RMB' : d.price.currency} {formatAmount(d.price.amount)}{' '}
-      <span className="text-xs text-stone">{unit}</span>
-    </span>
-  )
 }
 
 export function DiamondCard({ d, locale, prebuilt = true }: { d: Diamond; locale: Locale; prebuilt?: boolean }) {

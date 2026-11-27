@@ -32,7 +32,7 @@ customers in the UAE, Saudi Arabia, Qatar, Kuwait, Bahrain and Oman.
   The melee price schedule is *not* applied to them. A price appears only when you enter a validated
   supplier quotation for that exact stone in the admin (per piece or per carat).
 * 5–6 carat stones are always **Price on Request** unless a verified quotation exists.
-* Prices are shown in the source currency — **RMB (CNY) per carat** — with the unit stated on every row.
+* Visitors pick the display currency (AED by default; SAR, QAR, KWD, BHD, OMR, USD). Prices are stored in the source currency and converted in the browser with `src/data/exchange-rates.json`, which `npm run rates` refreshes before every deploy (daily). The unit (per carat / per piece) is stated on every row.
 
 ## Data sources
 

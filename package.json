@@ -9,6 +9,7 @@
     "start": "node scripts/preview.mjs",
     "data": "tsx scripts/build-data.ts",
     "data:pull": "tsx scripts/pull-live-data.ts",
+    "rates": "tsx scripts/update-rates.ts",
     "seed:sql": "tsx scripts/generate-seed-sql.ts",
     "typecheck": "tsc --noEmit",
     "test": "vitest run"

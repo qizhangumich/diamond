@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react'
 import { getDictionary, localePath, otherLocale } from '@/i18n'
 import type { Locale } from '@/lib/types'
 import { site } from '@/config/site'
+import { CurrencySelect } from './CurrencyProvider'
 
 export function Header({ locale }: { locale: Locale }) {
   const t = getDictionary(locale)
@@ -47,6 +48,7 @@ export function Header({ locale }: { locale: Locale }) {
               {n.label}
             </Link>
           ))}
+          <CurrencySelect locale={locale} />
           <Link
             href={switchHref}
             hrefLang={other}
@@ -57,7 +59,8 @@ export function Header({ locale }: { locale: Locale }) {
           </Link>
         </nav>
 
-        <div className="flex items-center gap-2 xl:hidden">
+        <div className="flex items-center gap-1 sm:gap-2 xl:hidden">
+          <CurrencySelect locale={locale} className="hidden sm:inline-flex" />
           <Link href={switchHref} hrefLang={other} lang={other} className="px-2 py-2 text-sm text-graphite">
             {t.otherLangName}
           </Link>
@@ -89,6 +92,10 @@ export function Header({ locale }: { locale: Locale }) {
                 </Link>
               </li>
             ))}
+            <li className="flex items-center justify-between py-4 sm:hidden">
+              <span className="label !mb-0">{locale === 'ar' ? 'العملة' : 'Currency'}</span>
+              <CurrencySelect locale={locale} />
+            </li>
           </ul>
         </nav>
       )}

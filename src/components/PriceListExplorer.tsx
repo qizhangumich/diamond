@@ -3,8 +3,9 @@ import { useMemo, useState } from 'react'
 import { getDictionary } from '@/i18n'
 import type { Locale, PriceItem, PriceListData } from '@/lib/types'
 import { fetchLivePriceList, useLive } from '@/lib/live-data'
-import { formatAmount } from '@/lib/pricing'
+import { RATES } from '@/lib/currency'
 import { waLink } from '@/lib/whatsapp'
+import { CurrencySelect, useCurrency } from './CurrencyProvider'
 import { ShapeIcon } from './DiamondArt'
 import { SearchIcon, WhatsAppIcon } from './Icons'
 
@@ -17,7 +18,6 @@ const BANDS: Record<string, [number, number]> = {
   b100: [1, Infinity],
 }
 const NONE = '__none__'
-const cur = (c: string) => (c === 'CNY' ? 'RMB' : c)
 const squash = (s: string) => s.toLowerCase().replace(/×/g, '*').replace(/\s+/g, '')
 
 interface Group {
@@ -32,6 +32,7 @@ interface Group {
 export function PriceListExplorer({ locale, initial }: { locale: Locale; initial: PriceListData }) {
   const t = getDictionary(locale)
   const p = t.priceList
+  const { currency, money } = useCurrency()
   const [live, isLive] = useLive<{ items: PriceItem[]; updated: string | null }>(
     { items: initial.items, updated: initial.sourceUpdated },
     fetchLivePriceList,
@@ -68,13 +69,13 @@ export function PriceListExplorer({ locale, initial }: { locale: Locale; initial
       }
       if (needle) {
         const hay = squash(
-          [i.size, i.weightLabel, i.method, i.grade, t.shapes[i.shape] ?? i.shape, getDictionary('en').shapes[i.shape] ?? '', p.sectionShort[i.section], String(i.price)].join(' '),
+          [i.size, i.weightLabel, i.method, i.grade, t.shapes[i.shape] ?? i.shape, getDictionary('en').shapes[i.shape] ?? '', p.sectionShort[i.section], money(i.price, i.currency).replace(/,/g, '')].join(' '),
         )
         if (!hay.includes(needle)) return false
       }
       return true
     })
-  }, [tableItems, q, section, shape, method, grade, band, t, p])
+  }, [tableItems, q, section, shape, method, grade, band, t, p, money])
 
   const groups = useMemo(() => {
     const map = new Map<string, Group>()
@@ -107,20 +108,27 @@ export function PriceListExplorer({ locale, initial }: { locale: Locale; initial
   const reset = () => { setQ(''); setSection(''); setShape(''); setMethod(''); setGrade(''); setBand('') }
   const weightText = (w: string) => w.replace(/ ct\b/g, ` ${t.common.ct}`).replace(/\(set of 4\)/, '')
   const unitSuffix = (i: PriceItem) => (i.unit === 'per_piece' ? p.perPc : p.perCt)
+  const rateDate = new Intl.DateTimeFormat(locale === 'ar' ? 'ar-AE-u-nu-latn' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric' }).format(
+    new Date(`${RATES.date}T00:00:00`),
+  )
 
   return (
     <div>
-      <div className="grid gap-4 border border-line bg-white p-5 sm:p-6 md:grid-cols-[1fr_auto] md:items-end">
+      <div className="grid gap-4 border border-line bg-white p-5 sm:p-6 md:grid-cols-[1fr_auto] md:items-start">
         <div>
           {updatedLabel && <p className="eyebrow">{p.updated(updatedLabel)}</p>}
-          <p className="mt-2 text-sm leading-relaxed text-graphite">{p.currencyNote}</p>
+          <p className="mt-2 text-sm leading-relaxed text-graphite">{p.currencyNote(currency, rateDate)}</p>
           {options.map((o) =>
             o.key === 'option-hpht-no-phosphorescence' ? (
-              <p key={o.key} className="mt-2 text-sm leading-relaxed text-graphite">{p.optionHpht(formatAmount(o.price))}</p>
+              <p key={o.key} className="mt-2 text-sm leading-relaxed text-graphite">{p.optionHpht(`${currency} ${money(o.price, o.currency)}`)}</p>
             ) : null,
           )}
+          {isLive && <p className="mt-2 text-xs text-champagne-dark">● {t.common.liveData}</p>}
         </div>
-        {isLive && <span className="text-xs text-champagne-dark">● {t.common.liveData}</span>}
+        <div className="flex items-center gap-3">
+          <span className="label !mb-0">{p.currencyLabel}</span>
+          <CurrencySelect locale={locale} />
+        </div>
       </div>
 
       <div className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-6">
@@ -170,7 +178,7 @@ export function PriceListExplorer({ locale, initial }: { locale: Locale; initial
                 </div>
               </div>
               {note && <p className="mt-2 text-sm text-stone">{note}</p>}
-              <p className="mt-3 text-end text-[0.7rem] tracking-[0.1em] text-stone uppercase sm:hidden" dir="ltr">{p.colPrice(p.perCt)}</p>
+              <p className="mt-3 text-end text-[0.7rem] tracking-[0.1em] text-stone uppercase sm:hidden" dir="ltr">{p.colPrice(currency, p.perCt)}</p>
               <div className="relative mt-1 overflow-x-auto border border-line bg-white sm:mt-4">
                 <table className="w-full border-collapse text-sm">
                   <thead>
@@ -179,9 +187,9 @@ export function PriceListExplorer({ locale, initial }: { locale: Locale; initial
                       {hasWeight && <th scope="col" className={`px-3 py-3 text-start font-medium ${hasSize ? 'hidden sm:table-cell' : ''}`}>{g.section === 'round' ? p.colWeightRound : p.colWeight}</th>}
                       {g.variants.map((v) => (
                         <th key={v.id} scope="col" className="px-2 py-3 text-end font-medium sm:px-3">
-                          {single && !v.grade ? p.colPrice(p.perCt) : (
+                          {single && !v.grade ? p.colPrice(currency, p.perCt) : (
                             <>
-                              <span dir="ltr">{p.gradeLabel(v.method, v.grade) || p.colPrice(p.perCt)}</span>
+                              <span dir="ltr">{p.gradeLabel(v.method, v.grade) || p.colPrice(currency, p.perCt)}</span>
                               {v.method === 'CVD' && g.section === 'round' && <span className="block text-[0.6rem] normal-case tracking-normal text-champagne-dark">{p.defaultCvd}</span>}
                             </>
                           )}
@@ -213,8 +221,8 @@ export function PriceListExplorer({ locale, initial }: { locale: Locale; initial
                               <td key={v.id} className="px-2 py-2.5 text-end whitespace-nowrap tabular-nums sm:px-3" dir="ltr">
                                 {it ? (
                                   <>
-                                    <span className="hidden text-[0.7rem] text-stone sm:inline">{cur(it.currency)} </span>
-                                    <span className="font-medium">{formatAmount(it.price)}</span>
+                                    <span className="hidden text-[0.7rem] text-stone sm:inline">{currency} </span>
+                                    <span className="font-medium">{money(it.price, it.currency)}</span>
                                     <span className={`text-[0.7rem] text-stone ${it.unit === 'per_carat' ? 'hidden sm:inline' : ''}`}> {unitSuffix(it)}</span>
                                   </>
                                 ) : (

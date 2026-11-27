@@ -8,6 +8,7 @@ import { DiamondCard } from '@/components/DiamondCard'
 import { JsonLd } from '@/components/JsonLd'
 import { formatCarat, formatMeasurements } from '@/lib/diamond-utils'
 import { site } from '@/config/site'
+import { convert, DEFAULT_CURRENCY } from '@/lib/currency'
 
 type Props = { params: Promise<{ locale: Locale; slug: string }> }
 
@@ -72,8 +73,8 @@ export default async function DiamondPage({ params }: Props) {
       ? {
           offers: {
             '@type': 'Offer',
-            price: d.price.unit === 'per_carat' ? +(d.price.amount * d.carat).toFixed(2) : d.price.amount,
-            priceCurrency: d.price.currency,
+            price: Math.round(convert(d.price.unit === 'per_carat' ? d.price.amount * d.carat : d.price.amount, d.price.currency, DEFAULT_CURRENCY)),
+            priceCurrency: DEFAULT_CURRENCY,
             availability: d.availability === 'available' ? 'https://schema.org/InStock' : 'https://schema.org/PreOrder',
             url,
           },

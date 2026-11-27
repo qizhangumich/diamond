@@ -26,7 +26,6 @@ const en = {
     perCarat: 'per carat',
     perPiece: 'per piece',
     perCaratSurcharge: 'per carat, surcharge',
-    currencyCNY: 'RMB (Chinese yuan)',
     ct: 'ct',
     mm: 'mm',
     results: (n: number) => `${n} ${n === 1 ? 'diamond' : 'diamonds'}`,
@@ -102,7 +101,7 @@ const en = {
     ],
     priceTitle: 'An open price list',
     priceBody:
-      'Melee and calibrated fancy shapes for jewellery making — rounds from 0.7 mm, pear, oval, marquise, emerald, princess, heart, baguettes and special cuts. Prices are listed per carat in RMB.',
+      'Melee and calibrated fancy shapes for jewellery making — rounds from 0.7 mm, pear, oval, marquise, emerald, princess, heart, baguettes and special cuts. Prices per carat in AED, USD or your GCC currency.',
     priceCta: 'Open the price list',
     largeEyebrow: 'Made to order',
     largeTitle: '5 and 6 carat lab-grown diamonds',
@@ -166,12 +165,13 @@ const en = {
   priceList: {
     metaTitle: 'Lab-Grown Diamond Price List — Melee & Fancy Shapes (CVD, HPHT)',
     metaDescription:
-      'Full lab-grown diamond price list: round melee from 0.7 mm, CVD and HPHT pear, oval, marquise, emerald, princess, heart, baguettes and special cuts. Prices per carat in RMB. Quotations for the UAE and GCC.',
+      'Full lab-grown diamond price list: round melee from 0.7 mm, CVD and HPHT pear, oval, marquise, emerald, princess, heart, baguettes and special cuts. Prices per carat in AED, SAR, QAR, KWD, BHD, OMR or USD. Quotations for the UAE and GCC.',
     title: 'Diamond price list',
-    lead: 'Lab-grown melee and calibrated fancy shapes for jewellery making. Prices are public, per carat, and quoted in RMB (Chinese yuan).',
+    lead: 'Lab-grown melee and calibrated fancy shapes for jewellery making. Prices are public and per carat — choose AED, USD or any GCC currency.',
     updated: (d: string) => `Price list updated ${d}`,
-    currencyNote:
-      'All prices are in RMB (Chinese yuan, CNY) per carat unless marked otherwise. Final quotations can be provided in AED, SAR, QAR, KWD, BHD, OMR or USD.',
+    currencyLabel: 'Currency',
+    currencyNote: (cur: string, date: string) =>
+      `Prices are shown in ${cur} per carat unless marked otherwise, converted at the exchange rate of ${date}. Your final quotation is confirmed in your chosen currency.`,
     search: 'Search size, weight or shape',
     searchPlaceholder: 'e.g. 1.30, 4.00*6.00, 0.50 ct, oval',
     group: 'Category',
@@ -207,7 +207,7 @@ const en = {
     colLength: 'Length (mm)',
     colWeight: 'Weight',
     colWeightRound: 'Avg. weight per stone',
-    colPrice: (unit: string) => `Price (RMB ${unit})`,
+    colPrice: (cur: string, unit: string) => `Price (${cur} ${unit})`,
     perCt: '/ ct',
     perPc: '/ pc',
     gradeLabel: (method: string, grade: string) => [method, grade].filter(Boolean).join(' · '),
@@ -215,7 +215,7 @@ const en = {
     crossNote: 'Price per carat on the total weight of the 4-stone set.',
     baguetteNote: 'Priced by length range.',
     optionHpht: (price: string) =>
-      `HPHT stones: selection for no phosphorescence +RMB ${price} per carat (not available for rounds below 2.8 mm). For guaranteed non-phosphorescent stones choose CVD.`,
+      `HPHT stones: selection for no phosphorescence +${price} per carat (not available for rounds below 2.8 mm). For guaranteed non-phosphorescent stones choose CVD.`,
     cvdNote: 'CVD stones are supplied non-phosphorescent.',
     empty: 'No prices match these filters.',
     inquire: 'Inquire',
@@ -355,7 +355,7 @@ const en = {
     markets: 'UAE · Saudi Arabia · Qatar · Kuwait · Bahrain · Oman',
     explore: 'Explore',
     help: 'Help',
-    priceNote: 'Price-list prices are in RMB (CNY) per carat and are subject to confirmation at the time of quotation.',
+    priceNote: 'Price-list prices are per carat, converted from the exchange rate of the day, and are confirmed at the time of quotation.',
     imageNote: 'Diamond images on this website are illustrations, not photographs of specific certified stones.',
     privacy: 'Your inquiry details are stored securely and used only to respond to you.',
     rights: 'All rights reserved.',
